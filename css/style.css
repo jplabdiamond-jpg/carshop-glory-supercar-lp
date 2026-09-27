@@ -499,7 +499,12 @@ section{scroll-margin-top:80px}
 }
 
 /* ---- YouTube movie section ---- */
-.movie{background:var(--ink);padding:48px 0}
+.movie{background:#fff;padding:56px 0}
+.movie-head{text-align:center;margin-bottom:28px}
+.movie-en{display:block;font-family:"Montserrat";font-weight:800;letter-spacing:.28em;font-size:.72rem;color:var(--red);margin-bottom:10px}
+.movie-title{font-size:1.9rem;font-weight:900;color:var(--ink);line-height:1.35}
+.movie-sub{margin-top:8px;font-size:1.05rem;font-weight:700;color:#333}
+.movie-sub strong{color:var(--red);font-size:1.2em}
 .movie-wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .movie-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lg);background:#000}
 .movie-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
