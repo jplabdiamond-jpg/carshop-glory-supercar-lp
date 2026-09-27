@@ -2,3 +2,7 @@
 node_modules/
 *.log
 .vscode/
+
+# デプロイ認証情報（公開厳禁）
+.ftp-config.json
+pass.txt
