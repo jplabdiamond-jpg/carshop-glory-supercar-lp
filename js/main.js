@@ -162,12 +162,36 @@
         form.reportValidity();
         return;
       }
-      if(status){
-        status.hidden=false;
-        status.innerHTML='お申し込みありがとうございます。担当バイヤーより追ってご連絡いたします。<br>お急ぎの方は公式LINEからも受け付けております。';
-        status.scrollIntoView({behavior:'smooth',block:'center'});
+      var btn=form.querySelector('[type="submit"]');
+      var fd=new FormData(form), data={};
+      fd.forEach(function(v,k){
+        if(data[k]===undefined){data[k]=v;}
+        else if(Array.isArray(data[k])){data[k].push(v);}
+        else{data[k]=[data[k],v];}
+      });
+      function showOk(){
+        if(status){
+          status.hidden=false;
+          status.className='form-status is-ok';
+          status.innerHTML='お申し込みありがとうございます。担当バイヤーより追ってご連絡いたします。<br>お急ぎの方は公式LINEからも受け付けております。';
+          status.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+        form.reset();
       }
-      form.reset();
+      function showErr(){
+        if(status){
+          status.hidden=false;
+          status.className='form-status is-err';
+          status.innerHTML='送信に失敗しました。お手数ですが、公式LINEまたはお電話（0586-47-6055）よりご連絡ください。';
+          status.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      }
+      if(btn){btn.disabled=true;btn.dataset.orig=btn.textContent;btn.textContent='送信中...';}
+      fetch('send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().catch(function(){return {ok:false};});})
+        .then(function(res){ (res&&res.ok)?showOk():showErr(); })
+        .catch(showErr)
+        .then(function(){ if(btn){btn.disabled=false; if(btn.dataset.orig) btn.textContent=btn.dataset.orig;} });
     });
   }
 })();
