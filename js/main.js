@@ -170,6 +170,7 @@
         else{data[k]=[data[k],v];}
       });
       function showOk(){
+        if(window.fbq) fbq('track','Lead');
         if(status){
           status.hidden=false;
           status.className='form-status is-ok';

@@ -13,6 +13,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '28438927239121080');
+fbq('track', 'PageView');
+
+// LINE・電話のボタンが押されたら「問い合わせ（Contact）」として計測
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a');
+  if (!a) return;
+  var href = a.getAttribute('href') || '';
+  if (/line\.me|lin\.ee/.test(href)) {
+    fbq('track', 'Contact', { method: 'line' });
+  } else if (href.indexOf('tel:') === 0) {
+    fbq('track', 'Contact', { method: 'tel' });
+  }
+});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=28438927239121080&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -402,6 +427,19 @@
 </section>
 
 <!-- ===== FOOTER ===== -->
+<section class="legal" id="privacy">
+  <div class="legal-inner">
+    <h2 class="legal-title">個人情報の取扱いについて</h2>
+    <p>株式会社ライジングサン（カーショップ グローリー、以下「当社」）は、査定フォーム等を通じてお預かりしたお客様の個人情報（お名前・電話番号・メールアドレス・車両情報等）を、以下の目的の範囲で適切に管理・利用いたします。</p>
+    <ul>
+      <li>お車の査定・買取に関するご連絡およびお見積りのご案内</li>
+      <li>ご本人確認、お問い合わせ・ご依頼への対応</li>
+      <li>サービス品質向上のための分析</li>
+    </ul>
+    <p>当社は、法令に基づく場合を除き、あらかじめご本人の同意を得ることなく、個人情報を第三者へ提供することはありません。個人情報の開示・訂正・利用停止・削除をご希望の場合は、下記までお問い合わせください。</p>
+    <p class="legal-contact">株式会社ライジングサン（カーショップ グローリー）<br>愛知県一宮市大和町南高井字袋田3番／TEL 0586-47-6055（10:00〜18:00・火曜定休）</p>
+  </div>
+</section>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
