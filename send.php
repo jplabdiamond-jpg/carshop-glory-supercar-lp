@@ -31,7 +31,7 @@ if (!empty($data['email']) && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)
 
 // ラベル定義（表示順）
 $labels = [
-  'maker'=>'メーカー','model'=>'車種','year'=>'年式','grade'=>'グレード',
+  'maker'=>'メーカー','model'=>'車種','year'=>'年式','mileage'=>'走行距離','grade'=>'グレード',
   'aftermarket'=>'社外品の有無','aftermarket_detail'=>'社外品の詳細',
   'history'=>'修復/冠水/メーター改ざん歴','history_detail'=>'歴の詳細',
   'trouble'=>'不具合の有無','trouble_detail'=>'不具合の詳細',
