@@ -16,3 +16,8 @@ DirectoryIndex index.html
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
 </IfModule>
+
+# 認証情報・スクリプトへの直アクセスを拒否（万一アップされても露出しない保険）
+<FilesMatch "^(\.ftp-config\.json|\.github-token|pass\.txt|deploy\.sh|push\.sh|\.gitignore|README\.md)$">
+  Require all denied
+</FilesMatch>

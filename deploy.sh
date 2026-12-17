@@ -17,7 +17,10 @@ mapfile -t FILES < <(find . -type f \
   -not -name '.gitignore' \
   -not -name 'README.md' \
   -not -name 'deploy.sh' \
+  -not -name 'push.sh' \
   -not -name '.ftp-config.json' \
+  -not -name '.github-token' \
+  -not -name 'pass.txt' \
   -not -name '.DS_Store' \
   | sed 's#^\./##' | sort)
 
