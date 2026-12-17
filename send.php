@@ -16,7 +16,7 @@ $data = json_decode($raw, true);
 if (!is_array($data)) { $data = $_POST; }
 
 // 必須チェック
-$required = ['maker','model','name','tel'];
+$required = ['maker','model','year','mileage','grade','name','tel'];
 foreach ($required as $k) {
   if (empty($data[$k])) {
     http_response_code(400);
